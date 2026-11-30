@@ -144,7 +144,7 @@ function show(id) {
   const spanList = r.spans.length ? r.spans.map(([a,b]) => `<div>[${a}–${b}] <mark>${esc(r.text.slice(a,b))}</mark></div>`).join('') : '—';
   $('detail').innerHTML = `
    <h2>${r.id} <small style="color:var(--mute);font-weight:400">· ${esc(r.doc)} · ${esc(r.date)} · ${r.domain}</small></h2>
-   <div class="meta">Feuille « ${esc(r.sheet)} », ligne ${r.srow} · split : ${r.split||'—'} · ${['p1','p2','p3'].map((p,i)=>r[p]?'P'+(i+1):'').filter(Boolean).join(' ')||'aucune phase'}${r.held?' · ILLEGITIMATE mise de côté':''}</div>
+   <div class="meta">${r.sheet?`Feuille « ${esc(r.sheet)} », ligne ${r.srow} · `:''}split : ${r.split||'—'} · ${['p1','p2','p3'].map((p,i)=>r[p]?'P'+(i+1):'').filter(Boolean).join(' ')||'aucune phase'}${r.held?' · ILLEGITIMATE mise de côté':''}</div>
    <div class="legend">Texte : <span class="ctx">contexte</span> · <span class="spn">passage annoté</span> · <mark>span d'acteur (phase 3)</mark></div>
    <div class="text">${highlight(r)}</div>
    <dl>

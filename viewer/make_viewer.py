@@ -2,6 +2,7 @@
 
 viewer/index.html         no data inside; load data/v0.1/*.csv from disk (safe to commit)
 viewer/viewer-local.html  all rows embedded (contains corpus and test labels; gitignored)
+docs/index.html           public site (GitHub Pages): training rows only, source sheet and row omitted
 
 Usage (repo root): python3 -I viewer/make_viewer.py
 """
@@ -181,7 +182,7 @@ function show(id) {
   const spanList = r.spans.length ? r.spans.map(([a,b]) => `<div>[${a}–${b}] <mark>${esc(r.text.slice(a,b))}</mark></div>`).join('') : '—';
   $('detail').innerHTML = `
    <h2>${r.id} <small style="color:var(--mute);font-weight:400">· ${esc(r.doc)} · ${esc(r.date)} · ${r.domain}</small></h2>
-   <div class="meta">Feuille « ${esc(r.sheet)} », ligne ${r.srow} · split : ${r.split||'—'} · ${['p1','p2','p3'].map((p,i)=>r[p]?'P'+(i+1):'').filter(Boolean).join(' ')||'aucune phase'}${r.held?' · ILLEGITIMATE mise de côté':''}</div>
+   <div class="meta">${r.sheet?`Feuille « ${esc(r.sheet)} », ligne ${r.srow} · `:''}split : ${r.split||'—'} · ${['p1','p2','p3'].map((p,i)=>r[p]?'P'+(i+1):'').filter(Boolean).join(' ')||'aucune phase'}${r.held?' · ILLEGITIMATE mise de côté':''}</div>
    <div class="legend">Texte : <span class="ctx">contexte</span> · <span class="spn">passage annoté</span> · <mark>span d'acteur (phase 3)</mark></div>
    <div class="text">${highlight(r)}</div>
    <dl>
@@ -200,4 +201,14 @@ init(); render();
 (ROOT / "viewer").mkdir(exist_ok=True)
 (ROOT / "viewer/viewer-local.html").write_text(html.replace("__DATA__", data), encoding="utf-8")
 (ROOT / "viewer/index.html").write_text(html.replace("__DATA__", "[]"), encoding="utf-8")
+train = [dict(r, sheet="", srow="") for r in rows if r["split"] == "train"]
+note = ('<div style="background:#fff7e0;border-bottom:1px solid #e6d9a8;padding:8px 16px;font:13px system-ui">'
+        'Données d\u2019entra\u00eenement uniquement (%d lignes, %d documents). Les ensembles de d\u00e9veloppement et de test ne sont pas publi\u00e9s. '
+        '<a href="https://github.com/EmanuelaBoros/ledger-detectives">Code et d\u00e9p\u00f4t</a></div>' % (len(train), len({r["doc"] for r in train})))
+site = html.replace("__DATA__", json.dumps(train, ensure_ascii=False).replace("</", "<\\/")).replace("<body>", "<body>" + note, 1)
+assert "<body>" + note in site
+(ROOT / "docs").mkdir(exist_ok=True)
+(ROOT / "docs/index.html").write_text(site, encoding="utf-8")
+(ROOT / "docs/.nojekyll").write_text("", encoding="utf-8")
+print("wrote docs/index.html (public, train only,", len(train), "rows)")
 print("wrote viewer/viewer-local.html (embedded,", len(rows), "rows) and viewer/index.html (no data)")

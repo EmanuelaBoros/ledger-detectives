@@ -42,6 +42,8 @@ Then upload `dist/bundle.zip` in Codabench (Benchmarks > Management > Upload).
 
 ## Viewer
 
+**Website:** `docs/index.html` is a public GitHub Pages site (Settings → Pages → branch `main`, folder `/docs`) with the training rows only, at https://emanuelaboros.github.io/ledger-detectives/. Dev and test rows and labels are not on it; the source sheet and row are removed. Some training rows include neighbouring text as context, so passages that also appear as test inputs can be visible there; their labels are not.
+
 Open `viewer/index.html` in a browser and select `data/v0.1/annotations_v0.1.csv` and `data/v0.1/actors_v0.1.csv`; nothing is uploaded anywhere. `make_viewer.py` also writes `viewer/viewer-local.html` with the data embedded (gitignored).
 
 ## Scoring and baselines
