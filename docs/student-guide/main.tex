@@ -56,7 +56,7 @@ Chaque phase a ses propres données, son format de soumission et sa métrique. L
   \item N'utilisez que les données fournies et des modèles pré-entraînés publics, que vous citez.
   \item N'essayez pas de retrouver les étiquettes cachées du test.
   \item Équipes : individuel ou équipes de trois personnes au plus. Chacun rejoint une seule équipe, et une équipe soumet depuis un seul compte.
-  \item Limite : 5 soumissions par jour et par phase.
+  \item Limite : 5 soumissions par jour, toutes phases confondues.
   \item Les données sont fournies pour un usage pédagogique dans le cadre du cours : ne les redistribuez pas.
 \end{itemize}
 
@@ -173,17 +173,17 @@ Les positions sont des décalages de caractères dans le champ \code{text} : le 
 
 \subsection{Formats}
 
-Chaque soumission est une archive \file{.zip} contenant un fichier \file{predictions.csv} à la racine. Un fichier invalide (étiquette inconnue, doublon, ligne manquante, position incorrecte) fait échouer la soumission, avec un message d'erreur en français.
+Chaque soumission est une archive \file{.zip} contenant à la racine un fichier par phase que vous traitez : \file{predictions\_phase1.csv}, \file{predictions\_phase2.csv} et/ou \file{predictions\_phase3.csv}. Une phase dont le fichier est absent obtient 0 (ce n'est pas une erreur), ce qui vous laisse libre de n'en traiter qu'une. Un fichier invalide (étiquette inconnue, doublon, ligne manquante, position incorrecte) fait échouer la soumission, avec un message d'erreur en français.
 
 \begin{center}
 \small
 \begin{tabularx}{\textwidth}{@{}clY@{}}
 \toprule
-Phase & Colonnes de \file{predictions.csv} & Règles \\
+Phase & Fichier et colonnes & Règles \\
 \midrule
-1 & \code{row_id,rel_type} & une ligne par \code{row_id} de \file{test_inputs.csv} ; \code{CAUSES} ou \code{IS_CAUSED_BY} \\
-2 & \code{row_id,stance} & une ligne par \code{row_id} de \file{test_inputs.csv} ; \code{LEGITIMATE} ou \code{NA} \\
-3 & \code{row_id,start,end} & une ligne par span prédit ; positions dans le \code{text} de cette ligne ; les lignes sans span peuvent être omises \\
+1 & \file{predictions\_phase1.csv} : \code{row_id,rel_type} & une ligne par \code{row_id} de \file{test_inputs.csv} ; \code{CAUSES} ou \code{IS_CAUSED_BY} \\
+2 & \file{predictions\_phase2.csv} : \code{row_id,stance} & une ligne par \code{row_id} de \file{test_inputs.csv} ; \code{LEGITIMATE} ou \code{NA} \\
+3 & \file{predictions\_phase3.csv} : \code{row_id,start,end} & une ligne par span prédit ; positions dans le \code{text} de cette ligne ; les lignes sans span peuvent être omises \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -198,21 +198,21 @@ import pandas as pd
 test = pd.read_csv("public_data/phase2_stance/test_inputs.csv",
                    keep_default_na=False)
 test["stance"] = "NA"          # remplacez par les prédictions de votre modèle
-test[["row_id", "stance"]].to_csv("predictions.csv", index=False)
+test[["row_id", "stance"]].to_csv("predictions_phase2.csv", index=False)
 \end{Verbatim}
 
 Puis, dans un terminal :
 
 \begin{Verbatim}
-zip predictions.zip predictions.csv
+zip predictions.zip predictions_phase2.csv
 \end{Verbatim}
 
 \subsection{Sur Codabench}
 \begin{enumerate}
   \item Créez un compte Codabench et inscrivez-vous à la compétition (ou à votre équipe, si vous en formez une).
-  \item Allez dans l'onglet \emph{My Submissions} de la phase ouverte.
+  \item Allez dans l'onglet \emph{My Submissions}.
   \item Déposez \file{predictions.zip} et attendez la fin du calcul ; votre score apparaît dans le classement.
-  \item Vous avez 5 soumissions par jour et par phase : testez d'abord votre format avec l'exemple du kit de démarrage.
+  \item Vous avez 5 soumissions par jour : testez d'abord votre format avec l'exemple du kit de démarrage.
 \end{enumerate}
 
 %--------------------------------------------------------------------

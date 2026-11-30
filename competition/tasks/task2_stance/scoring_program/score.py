@@ -12,6 +12,11 @@ LABELS = set("LEGITIMATE,NA".split(","))
 COL = "stance"
 PFX = "stance"
 pred_dir, ref_dir, out_dir = map(Path, sys.argv[1:4])
+if not (pred_dir / "predictions_phase2.csv").exists():  # this task was not attempted: score 0, do not fail the submission
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "scores.json").write_text(json.dumps({"stance_macro_f1": 0.0, "stance_accuracy": 0.0}))
+    print("predictions_phase2.csv absent : tâche non soumise, score 0")
+    sys.exit(0)
 
 
 def read(path, what):
@@ -23,7 +28,7 @@ def read(path, what):
 
 truth = {r["row_id"]: r[COL] for r in read(ref_dir / "test_labels.csv", "reference")}
 pred = {}
-for r in read(pred_dir / "predictions.csv", "predictions"):
+for r in read(pred_dir / "predictions_phase2.csv", "predictions"):
     if r.get("row_id") in pred:
         sys.exit(f"row_id en double : {r['row_id']}")
     if r.get(COL) not in LABELS:

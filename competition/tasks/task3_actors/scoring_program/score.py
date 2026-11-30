@@ -1,6 +1,6 @@
 """Scoring program (results submission, span extraction). Standard library only.
 
-predictions.csv: row_id,start,end   (character offsets into `text`, end exclusive; a row with
+predictions_phase3.csv: row_id,start,end   (character offsets into `text`, end exclusive; a row with
 no spans is simply absent). Reference rows are the annotated actor-evidence spans.
 A predicted span matches a reference span in the same row if IoU >= 0.5; each span is used once.
 Writes span_f1 (main), span_precision, span_recall, span_exact_f1.
@@ -12,6 +12,11 @@ from collections import defaultdict
 from pathlib import Path
 
 pred_dir, ref_dir, out_dir = map(Path, sys.argv[1:4])
+if not (pred_dir / "predictions_phase3.csv").exists():  # this task was not attempted: score 0, do not fail the submission
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "scores.json").write_text(json.dumps({"span_f1": 0.0, "span_precision": 0.0, "span_recall": 0.0, "span_exact_f1": 0.0}))
+    print("predictions_phase3.csv absent : tâche non soumise, score 0")
+    sys.exit(0)
 
 
 def read(path, what):
@@ -36,7 +41,7 @@ def spans(rows, what):
 
 ref = spans(read(ref_dir / "test_labels.csv", "reference"), "reference")
 valid_ids = {r["row_id"] for r in read(ref_dir / "test_rows.csv", "reference rows")}
-pred = spans(read(pred_dir / "predictions.csv", "predictions"), "predictions")
+pred = spans(read(pred_dir / "predictions_phase3.csv", "predictions"), "predictions")
 unknown = set(pred) - valid_ids
 if unknown:
     sys.exit(f"row_id inconnu(s) : {sorted(unknown)[:5]}")

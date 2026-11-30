@@ -1,8 +1,8 @@
 """Systèmes de référence pour les trois phases. Nécessite pandas et scikit-learn (phases 1-2).
 
-    python baselines.py phase1 ../public_data predictions.csv
-    python baselines.py phase2 ../public_data predictions.csv
-    python baselines.py phase3 ../public_data predictions.csv
+    python baselines.py phase1 ../public_data predictions_phase1.csv
+    python baselines.py phase2 ../public_data predictions_phase2.csv
+    python baselines.py phase3 ../public_data predictions_phase3.csv
 
 Phases 1-2 : TF-IDF et régression logistique entraînés sur train+dev. Phase 3 : heuristique
 naïve qui prédit chaque suite de mots capitalisés. À vous de faire mieux.

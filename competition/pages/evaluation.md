@@ -1,6 +1,6 @@
 # Évaluation
 
-Déposez une archive zip contenant `predictions.csv`. Le format dépend de la phase ; un fichier invalide fait échouer la soumission. Chaque phase a un fichier `sample_submission_*.csv` dans le kit de démarrage.
+Déposez une archive zip contenant, à la racine, un fichier par phase que vous traitez : `predictions_phase1.csv`, `predictions_phase2.csv` et/ou `predictions_phase3.csv`. Une phase dont le fichier est absent obtient 0 (ce n'est pas une erreur) ; un fichier présent mais invalide fait échouer la soumission. Chaque phase a un fichier `sample_submission_*.csv` dans le kit de démarrage.
 
 **Phase 1** - colonnes `row_id,rel_type` ; une ligne par `row_id` de `test_inputs.csv` ; étiquettes `CAUSES` ou `IS_CAUSED_BY`. Métrique : macro-F1 sur les classes présentes dans les étiquettes cachées (*P1 macro-F1*), plus l'exactitude.
 
