@@ -1,6 +1,6 @@
 # Ledger Detectives
 
-A three-phase student competition on French business texts (shareholder meetings and press, 1907-1950), hosted on [Codabench](https://www.codabench.org). The passages come from a research annotation project.
+A three-phase student competition on French business texts (shareholder meetings and press, 1907-1950), hosted on [Codabench](https://www.codabench.org/competitions/18766/) (open 1-10 December 2026; students choose which phases to do). The passages come from a research annotation project.
 
 | Phase | Task | Metric |
 |---|---|---|
@@ -16,7 +16,7 @@ The competition itself is in French.
 competition/   Codabench bundle (competition.yaml, pages, scoring programs, starting kit)
 data/          data processing: scripts that build the dataset and the bundle
 viewer/        HTML browser for the data and annotations (index.html loads your local CSV files)
-docs/          student guide (LaTeX / Overleaf)
+docs/          student guide (LaTeX / Overleaf), public data site (docs/index.html)
 ```
 
 ## What is not in this repository
@@ -50,6 +50,15 @@ Open `viewer/index.html` in a browser and select `data/v0.1/annotations_v0.1.csv
 
 Each phase has a standard-library scorer in `competition/tasks/*/scoring_program/score.py`.
 `competition/starting_kit/baselines.py` has one baseline per phase.
+
+## If Codabench is unavailable
+
+Everything students need is in this repository except the hidden test labels:
+
+- **Training data:** browse it at https://emanuelaboros.github.io/ledger-detectives/. The labelled train/dev files are in the competition bundle's `public_data/` (shared with students).
+- **Baselines:** `python3 -I competition/starting_kit/baselines.py phase1|phase2|phase3 <public_data> predictions_phaseN.csv`.
+- **Local scoring on the dev set:** `python3 -I competition/starting_kit/evaluate_dev.py phaseN <your_dev_predictions.csv> <public_data>` runs the same scoring program as Codabench on the dev labels. Predictions must cover the dev rows (`dev.csv`, or `dev_texts.csv` for phase 3), with the same columns as a submission.
+- **Test predictions:** if the site stays down, students send `predictions_phase1.csv`, `predictions_phase2.csv` and/or `predictions_phase3.csv` to the instructor, who scores them with the scoring programs in `competition/tasks/*/scoring_program/` against the hidden labels.
 
 ## Licence
 
