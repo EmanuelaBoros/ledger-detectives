@@ -18,7 +18,10 @@ cfg = {"phase1": ("task1_direction", "phase1_direction", "rel_type"),
        "phase2": ("task2_stance", "phase2_stance", "stance"),
        "phase3": ("task3_actors", "phase3_actors", None)}
 task, folder, col = cfg[phase]
-scorer = Path(__file__).resolve().parents[1] / "tasks" / task / "scoring_program" / "score.py"
+here = Path(__file__).resolve().parent
+scorer = here / "scorers" / f"{task}.py"  # copie du programme de score de Codabench, fournie dans le kit
+if not scorer.exists():  # dépôt complet : on utilise directement le programme de la compétition
+    scorer = here.parent / "tasks" / task / "scoring_program" / "score.py"
 rows = lambda p: list(csv.DictReader(open(p, newline="", encoding="utf-8")))
 with tempfile.TemporaryDirectory() as t:
     t = Path(t)

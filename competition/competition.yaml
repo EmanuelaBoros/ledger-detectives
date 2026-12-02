@@ -32,7 +32,7 @@ tasks:
     input_data: tasks/task2_stance/input_data
   - index: 2
     name: "Phase 3 - Spans de preuve des acteurs"
-    description: Retrouver les spans de caractères annotés comme preuve des acteurs.
+    description: Repérer les passages (positions de caractères) où l'on voit qui sont les acteurs de chaque événement.
     scoring_program: tasks/task3_actors/scoring_program
     reference_data: tasks/task3_actors/reference_data
     input_data: tasks/task3_actors/input_data
@@ -45,6 +45,8 @@ phases:
     end: 2026-12-10
     max_submissions_per_day: 5
     max_submissions: 30
+    public_data: public_data
+    starting_kit: starting_kit
     tasks: [0, 1, 2]
 
 leaderboards:

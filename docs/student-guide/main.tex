@@ -40,7 +40,7 @@ Phase & Dates (décembre 2026) & Tâche \\
 \midrule
 1 & du 1\textsuperscript{er} au 10 & \textbf{Cause ou causé par} : un événement en cause-t-il un autre, ou en est-il la conséquence ? \\
 2 & du 1\textsuperscript{er} au 10 & \textbf{Position sur le profit} : le texte juge-t-il un profit légitime, ou ne dit-il rien à ce sujet ? \\
-3 & du 1\textsuperscript{er} au 10 & \textbf{Spans de preuve des acteurs} : retrouver les passages qui identifient les acteurs de chaque événement. \\
+3 & du 1\textsuperscript{er} au 10 & \textbf{Spans de preuve des acteurs} : repérer les passages où l'on voit qui sont les acteurs de chaque événement. \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -110,12 +110,12 @@ La position sur le profit enregistre le jugement que le texte porte sur la légi
 
 \subsection{Phase 3 : spans de preuve des acteurs}
 
-Les annotateurs identifient les participants de chaque événement et copient les mots du texte qui les identifient. Exemple fictif des consignes :
+Les annotateurs identifient les acteurs de chaque événement et copient les mots du texte où on les retrouve (ils appellent ces mots des « preuves »). Exemple fictif des consignes :
 
 \begin{quote}
 \og La Banque de France a abaissé son taux, ce qui a permis aux banques de Lyon d'accorder davantage de prêts. \fg
 \end{quote}
-Preuves : \emph{La Banque de France} (acteur de l'événement~1) et \emph{aux banques de Lyon} (acteur de l'événement~2). C'est ce type de segments, repérés par leurs positions de caractères, qu'il faut retrouver.
+Passages à retrouver : \emph{La Banque de France} (acteur de l'événement~1) et \emph{aux banques de Lyon} (acteur de l'événement~2). C'est ce type de segments, repérés par leurs positions de caractères, qu'il faut retrouver.
 
 %--------------------------------------------------------------------
 \section{Exemples tirés des données d'entraînement}
@@ -166,7 +166,7 @@ R0076,40,72,des produits agricoles indigènes
 
 Les positions sont des décalages de caractères dans le champ \code{text} : le premier caractère a la position~0, et \code{end} est exclu, de sorte que \code{text[start:end]} redonne le span. Les deux spans peuvent se chevaucher.
 
-\paragraph{À savoir pour la phase 3.} Les spans de référence sont des \emph{preuves citées}, pas une annotation exhaustive d'entités nommées : d'autres acteurs peuvent apparaître dans le texte sans être marqués. Ce sont des segments d'environ 40 caractères en médiane, parfois des groupes nominaux, parfois des propositions plus longues. La catégorie d'un acteur n'est pas évaluée.
+\paragraph{À savoir pour la phase 3.} Les spans de référence sont les passages où l'on retrouve les acteurs, pas une annotation exhaustive d'entités nommées : d'autres acteurs peuvent apparaître dans le texte sans être marqués. Ce sont des segments d'environ 40 caractères en médiane, parfois des groupes nominaux, parfois des propositions plus longues. La catégorie d'un acteur n'est pas évaluée.
 
 %--------------------------------------------------------------------
 \section{Soumettre vos prédictions}
@@ -217,6 +217,8 @@ zip predictions.zip predictions_phase2.csv
 
 %--------------------------------------------------------------------
 \section{Évaluation}
+
+\paragraph{Mesurer son score sur le jeu de développement.} Le fichier \code{dev} est étiqueté : depuis le dossier \file{starting_kit/}, la commande \code{python evaluate_dev.py phase1 mes_predictions.csv ../public_data} (ou \code{phase2}, \code{phase3}) calcule vos scores avec le même programme que Codabench. Ce n'est pas le score du classement, qui utilise le jeu de test caché.
 
 \paragraph{Phases 1 et 2 : macro-F1.} Pour chaque classe présente dans les étiquettes cachées, on calcule le score F1 (moyenne harmonique de la précision et du rappel de cette classe), puis on fait la moyenne simple des classes. Une classe rare compte donc autant qu'une classe fréquente. L'exactitude (part de prédictions correctes) est affichée à titre indicatif.
 
